@@ -1,0 +1,62 @@
+<style>
+.rui-cal-header.header.d-flex.flex-wrap {
+    justify-self: flex-start;
+}
+a.arrow_link.previous.btn.btn-icon.btn-secondary , 
+a.arrow_link.next.btn.btn-icon.btn-secondary {
+    transform: rotate(180deg);
+}
+body.theme-dark a.arrow_link.previous.btn.btn-icon.btn-secondary,
+body.theme-dark a.arrow_link.next.btn.btn-icon.btn-secondary {
+    transform: rotate(360deg);
+}
+
+.calendar-controls {
+    display: flex;
+    align-items: center;
+}
+
+/* الأسهم مع بعض على اليسار */
+.calendar-controls .previous,
+.calendar-controls .next {
+    order: 2;
+}
+body:not(.theme-dark) .calendar-controls .previous,
+body:not(.theme-dark) .calendar-controls .next {
+    border: 2px solid #D4D4D8;
+    background-color: #F4F4F5;
+}
+/* العنوان على اليمين */
+.calendar-controls .current {
+    order: 1;
+    margin-left: auto; /* يدفع العنوان لليمين */
+}
+h4.current.mx-auto {
+        width: -webkit-fill-available;
+}
+body:not(.theme-dark) .calendarmonth.calendartable.mb-0 {
+    background-color: #FAFAFA !important;
+    border: 1px dotted #e1e1e1 !important;
+}
+.maincalendar .calendarmonth th.header {
+    text-align: center !important;
+}
+.calendarwrapper .controls:not(.controls.clearfix) {
+    padding-bottom: 5px !important;
+}
+body:not(.theme-dark) .calendarwrapper .controls:not(.controls.clearfix) {
+    border-bottom: 1px solid #ccc !important;
+}
+</style>
+
+
+<div id="calendar-month-{{uniqid}}-{{calendarinstanceid}}" data-template="core_calendar/month_detailed">
+    {{> core_calendar/header}}
+    {{> core_calendar/month_detailed}}
+</div>
+{{#js}}
+require(['jquery', 'core_calendar/calendar', 'core_calendar/popover'], function($, Calendar, calendarPopover) {
+    const isCalendarBlock = {{#iscalendarblock}}true{{/iscalendarblock}}{{^iscalendarblock}}false{{/iscalendarblock}};
+    Calendar.init($("#calendar-month-{{uniqid}}-{{calendarinstanceid}}"), isCalendarBlock);
+});
+{{/js}}

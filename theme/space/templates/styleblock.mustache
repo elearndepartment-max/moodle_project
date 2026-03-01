@@ -1,0 +1,35 @@
+<style>
+.svg-header {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0) 25%, rgba(255, 255, 255, 1) 60%), 
+                    url('{{config.wwwroot}}/theme/space/pix/download (1).png');
+  background-position: center;
+  padding: 1px 10px 10px 10px;
+  position: relative;
+  z-index: 1;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+body.theme-dark .svg-header {
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0) 25%, rgba(0, 0, 0, 1) 60%), 
+                    url('{{config.wwwroot}}/theme/space/pix/download (1).png');
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  background-position: center;
+  padding: 1px 10px 10px 10px;
+  position: relative;
+  z-index: 1;
+    border-bottom-right-radius: 5px;
+    border-bottom-left-radius: 5px;
+}
+/* لجعل النص فوق الخلفية */
+.svg-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.svg-header > * {
+  position: relative;
+  z-index: 2;
+}
+</style>

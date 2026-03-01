@@ -1,0 +1,152 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    Edwiser RemUI
+    @package   theme_remui
+}}
+{{!
+    @template local_edwiserreports/analyticsplusatriskblock
+
+    HTML structure for AnalyticsPlus At Risk (Visual) block.
+}}
+<style>
+    #analyticsplusatriskblock .atrisk-visual {
+        display: grid;
+        grid-template-columns: minmax(220px, 1.2fr) minmax(180px, 1fr);
+        gap: 1.25rem;
+        align-items: center;
+    }
+    #analyticsplusatriskblock .atrisk-chart {
+        min-height: 240px;
+    }
+    #analyticsplusatriskblock .atrisk-summary {
+        display: grid;
+        gap: 0.2rem;
+        margin-bottom: 0.5rem;
+    }
+    #analyticsplusatriskblock .atrisk-summary-label {
+        color: #6c757d;
+        font-size: 0.85rem;
+    }
+    #analyticsplusatriskblock .atrisk-summary-value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        color: #2b2b2b;
+    }
+    #analyticsplusatriskblock .atrisk-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    #analyticsplusatriskblock .atrisk-legend-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.5rem 0.65rem;
+        border-radius: 8px;
+        border: 1px solid #e9ecef;
+        background: #ffffff;
+        cursor: pointer;
+        text-align: start;
+        transition: box-shadow 0.15s ease-in-out, border-color 0.15s ease-in-out;
+    }
+    #analyticsplusatriskblock .atrisk-legend-item:focus,
+    #analyticsplusatriskblock .atrisk-legend-item:hover {
+        border-color: #c5d0cb;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+        outline: none;
+    }
+    #analyticsplusatriskblock .atrisk-legend-item.is-empty {
+        opacity: 0.55;
+        cursor: default;
+        box-shadow: none;
+    }
+    #analyticsplusatriskblock .atrisk-legend-item.is-empty:hover,
+    #analyticsplusatriskblock .atrisk-legend-item.is-empty:focus {
+        border-color: #e9ecef;
+        box-shadow: none;
+    }
+    #analyticsplusatriskblock .atrisk-legend-label {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: 600;
+        color: #2b2b2b;
+    }
+    #analyticsplusatriskblock .atrisk-legend-dot {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+    }
+    #analyticsplusatriskblock .atrisk-legend-value {
+        font-weight: 700;
+        color: #3f3f3f;
+    }
+    #analyticsplusatriskblock .atrisk-loading {
+        display: grid;
+        gap: 0.6rem;
+        margin: 0.75rem 0;
+    }
+    #analyticsplusatriskblock .atrisk-skeleton {
+        background: #f1f3f5;
+        border-radius: 8px;
+        height: 18px;
+        position: relative;
+        overflow: hidden;
+    }
+    #analyticsplusatriskblock .atrisk-skeleton::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        transform: translateX(-100%);
+        background: linear-gradient(
+            90deg,
+            rgba(255, 255, 255, 0) 0%,
+            rgba(255, 255, 255, 0.6) 50%,
+            rgba(255, 255, 255, 0) 100%
+        );
+        animation: atrisk-shimmer 1.2s infinite;
+    }
+    @keyframes atrisk-shimmer {
+        100% {
+            transform: translateX(100%);
+        }
+    }
+    #analyticsplusatriskblock .atrisk-empty {
+        text-align: center;
+        color: #8d8d8d;
+        padding: 1.5rem 0;
+    }
+    #analyticsplusatriskblock.is-rtl .atrisk-legend-item {
+        direction: rtl;
+    }
+    @media (max-width: 768px) {
+        #analyticsplusatriskblock .atrisk-visual {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+<div class="atrisk-loading d-none" aria-hidden="true">
+    <div class="atrisk-skeleton"></div>
+    <div class="atrisk-skeleton"></div>
+    <div class="atrisk-skeleton"></div>
+</div>
+<div class="atrisk-summary">
+    <div class="atrisk-summary-label">{{#str}} totallearners, local_edwiserreports {{/str}}</div>
+    <div class="atrisk-summary-value">0</div>
+</div>
+<div class="atrisk-visual">
+    <div class="atrisk-chart"></div>
+    <div class="atrisk-legend"></div>
+</div>
+<div class="atrisk-empty d-none" role="status" aria-live="polite">{{#str}} nographdata, local_edwiserreports {{/str}}</div>

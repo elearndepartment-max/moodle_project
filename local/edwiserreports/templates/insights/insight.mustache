@@ -1,0 +1,115 @@
+<style>
+
+/* =========================
+   Layout
+========================= */
+
+.insight-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.insight-title{
+    margin: 0;
+    line-height: 1.3;
+    font-weight: 600;
+}
+
+/* =========================
+   Icon Box
+========================= */
+
+.insight-image{
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: #D5E5E1; /* اللون الافتراضي */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.insight-image svg{
+    width: 22px;
+    height: 22px;   
+}
+
+/* =========================
+   Custom Brown (Light Mode)
+========================= */
+
+.insight[data-id="coursecompleted"] .insight-image,
+.insight[data-id="activeusers"] .insight-image,
+.insight[data-id="courseenrolments"] .insight-image,
+.insight[data-id="timespentoncourses"] .insight-image,
+.insight[data-id="timespentonsite"] .insight-image{
+    background-color: #EEEADF; /* بني فاتح أنيق */
+}
+
+/* =========================
+   Dark Mode
+========================= */
+
+body.theme-dark .insight-image{
+    background-color: #003C2D; /* افتراضي داكن */
+}
+
+body.theme-dark .insight[data-id="coursecompleted"] .insight-image,
+body.theme-dark .insight[data-id="activeusers"] .insight-image,
+body.theme-dark .insight[data-id="courseenrolments"] .insight-image,
+body.theme-dark .insight[data-id="timespentoncourses"] .insight-image,
+body.theme-dark .insight[data-id="timespentonsite"] .insight-image{
+    background-color: #4A3200; /* بني داكن */
+}
+
+/* =========================
+   Card Styling
+========================= */
+
+.insight-wrapper {
+    padding: 20px;
+    border-radius: 12px;
+    height: 100%;
+}
+
+.insight-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+</style>
+
+
+<div class="insight col-3 mb-5 {{id}}" data-id="{{id}}">
+    <div class="insight-wrapper">
+
+        <div class="insight-header mb-3">
+            <h5 class="insight-title">{{ title }}</h5>
+            <div class="insight-image">
+                {{{icon}}}
+            </div>
+        </div>
+
+        <div class="insight-wrap">
+            <!-- content -->
+        </div>
+
+        {{#editing}}
+            <div class="card-editing btn-group d-flex mt-3">
+                <button class="btn bg-secondary move-left" data-id="{{id}}">
+                    <i class="fa fa-arrow-left"></i>
+                </button>
+                <button class="btn bg-secondary move-right" data-id="{{id}}">
+                    <i class="fa fa-arrow-right"></i>
+                </button>
+                <button class="btn bg-secondary edit-hide" data-id="{{id}}">
+                    <i class="fa fa-eye"></i>
+                </button>
+            </div>
+        {{/editing}}
+
+    </div>
+</div>

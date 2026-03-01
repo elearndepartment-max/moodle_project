@@ -1,0 +1,12 @@
+// Final overrides loaded after all moodle scss partials.
+
+@include media-breakpoint-up(lg) {
+    #space-drawers-courseindex {
+        inline-size: $courseindex-drawer-width;
+        max-inline-size: $courseindex-drawer-width;
+    }
+
+    #page.show-drawer-left {
+        transform: translateX($courseindex-drawer-width);
+    }
+}

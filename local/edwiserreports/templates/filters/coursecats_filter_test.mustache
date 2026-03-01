@@ -1,0 +1,14 @@
+<select class="course-select form-control singleselect">
+
+    {{#coursecats}}
+        {{#visible}}
+        <option value="cat-{{id}}" {{selected}} style="font-weight:bold;" >{{name}}</option>
+
+            
+                {{#courses}}
+                    <option value="{{id}}" {{selected}}>{{fullname}}</option>
+                {{/courses}}
+    
+        {{/visible}}
+    {{/coursecats}}
+</select>

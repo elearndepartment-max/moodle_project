@@ -1,0 +1,112 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+}}
+{{!
+    @template block_myreportdashboard/dashboard
+}}
+<style>
+    .myreportdashboard-widget-hidden {
+        opacity: 0.5;
+    }
+    .myreportdashboard-widget-hidden .myreportdashboard-chart {
+        display: none;
+    }
+</style>
+<div class="myreportdashboard-modal-strings d-none"
+     data-filters-title="{{filtersmodaltitle}}"
+     data-apply-label="{{applylabel}}"
+     data-cancel-label="{{cancellabel}}"
+     data-category-label="{{categorylabel}}"
+     data-course-label="{{courselabel}}">
+</div>
+{{#canmanagewidgets}}
+<div class="mb-3">
+    <button class="btn btn-primary" type="button" data-toggle="modal" data-target="#myreportdashboard-addwidgets">
+        {{addwidgetslabel}}
+    </button>
+</div>
+{{/canmanagewidgets}}
+<div class="myreportdashboard">
+    <div class="row">
+        {{#widgets}}
+            <div class="col-12 col-lg-6 mb-4">
+                {{> block_myreportdashboard/widget }}
+            </div>
+        {{/widgets}}
+    </div>
+</div>
+
+{{#canmanagewidgets}}
+<div class="modal fade" id="myreportdashboard-addwidgets" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{addwidgetstitle}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="{{cancellabel}}">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <table class="table table-sm">
+                    <thead>
+                        <tr>
+                            <th></th>
+                            <th>{{reportlabel}}</th>
+                            <th>{{charttypelabeltext}}</th>
+                            <th>{{positionlabel}}</th>
+                            <th class="d-none">{{graphlabel}}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {{#reports}}
+                            <tr>
+                                <td>
+                                    <input type="checkbox" class="addwidget-checkbox"
+                                           data-reportkey="{{reportkey}}" {{#disabled}}disabled{{/disabled}}>
+                                </td>
+                                <td>{{reportname}}</td>
+                                <td>
+                                    <select class="custom-select custom-select-sm addwidget-charttype">
+                                        {{#charttypes}}
+                                            <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                                        {{/charttypes}}
+                                    </select>
+                                </td>
+                                <td>
+                                    <input type="number" class="form-control form-control-sm addwidget-position" value="{{position}}" min="1">
+                                </td>
+                                <td class="d-none">
+                                    {{#hasgraphselector}}
+                                        <select class="custom-select custom-select-sm addwidget-graph"></select>
+                                    {{/hasgraphselector}}
+                                </td>
+                            </tr>
+                        {{/reports}}
+                    </tbody>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">{{cancellabel}}</button>
+                <button type="button" class="btn btn-primary" id="myreportdashboard-addwidgets-submit">{{addwidgetssubmit}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+{{/canmanagewidgets}}
+{{^devfallback}}
+{{#js}}
+require(['block_myreportdashboard/dashboard'], function(dashboard) {
+    dashboard.init();
+});
+{{/js}}
+{{/devfallback}}

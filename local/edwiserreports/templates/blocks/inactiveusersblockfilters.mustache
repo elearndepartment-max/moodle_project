@@ -1,0 +1,35 @@
+<div class="row pb-3">
+  <div class="filter-selector col-12 col-md-6 mb-1">
+    <label>{{#str}} search, local_edwiserreports {{/str}}</label>
+    {{> local_edwiserreports/datatable/search }}
+  </div>
+
+  <div class="filter-selector col-12 col-md-6 mb-1 d-flex">
+    <div class="dropdown ms-auto">
+      <button
+        type="button"
+        class="btn btn-sm dropdown-toggle"
+        data-bs-toggle="dropdown"
+        data-bs-display="static"
+        aria-expanded="false"
+      >
+        {{#str}}never, local_edwiserreports{{/str}}
+      </button>
+
+      <div class="dropdown-menu dropdown-menu-end dropdown-sm" role="menu">
+        <a class="active dropdown-item" href="javascript:void(0)" data-value="never" role="menuitem">
+          {{#str}}never, local_edwiserreports{{/str}}
+        </a>
+        <a class="dropdown-item" href="javascript:void(0)" data-value="1month" role="menuitem">
+          {{#str}}before1month, local_edwiserreports{{/str}}
+        </a>
+        <a class="dropdown-item" href="javascript:void(0)" data-value="3month" role="menuitem">
+          {{#str}}before3month, local_edwiserreports{{/str}}
+        </a>
+        <a class="dropdown-item" href="javascript:void(0)" data-value="6month" role="menuitem">
+          {{#str}}before6month, local_edwiserreports{{/str}}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>

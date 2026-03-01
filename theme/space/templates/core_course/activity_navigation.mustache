@@ -1,0 +1,156 @@
+{{! تم إضافة كود css فقط }}
+
+<style>
+/* =========================
+   Activity Navigation - Custom UI
+   ========================= */
+
+.activity-navigation , .theme-dark .activity-navigation {
+  background-color: rgba(0,0,0,0);
+}
+
+/* حاوية التنقل */
+.activity-navigation .activity-nav-wrap{
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+
+/* مجموعة أزرار الأسهم */
+.activity-navigation .activity-nav-actions{
+  display: flex;
+  gap: 10px;
+}
+
+/* =========================
+   Prev / Next buttons
+   ========================= */
+.activity-navigation a#prev-activity-link,
+.activity-navigation a#next-activity-link{
+  background: #6FA49B;
+  border-radius: 4px;
+  color: #FAFAFA;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  transition: all .25s ease-in-out;
+  border: none;
+  }
+
+/* تكبير أيقونات الأسهم (يدعم svg و icon) */
+.activity-navigation a#prev-activity-link .icon,
+.activity-navigation a#next-activity-link .icon,
+.activity-navigation a#prev-activity-link svg,
+.activity-navigation a#next-activity-link svg{
+  width: 24px;
+  height: 24px;
+  font-size: 20px;
+  color: currentColor;
+  fill: currentColor;
+}
+
+.activity-navigation a#prev-activity-link:hover,
+.activity-navigation a#next-activity-link:hover{
+  background: #fff;
+  color: #054239;
+  box-shadow: 0 4px 8px rgba(0,0,0,.2);
+}
+
+/* =========================
+   Dropdown (Jump to activity)
+   ========================= */
+.activity-navigation .activity-nav-select{
+  position: relative;
+}
+
+/* Bootstrap select */
+.activity-navigation select#jump-to-activity.custom-select{
+  min-width: 260px;
+  border: 1px solid rgba(0,0,0,.15) !important;
+
+  background-color: #fff !important;
+  color: #444 !important;
+
+  padding: 0 40px 0 14px !important;   /* مساحة للسهم يمين */
+  height: 41px !important;
+  line-height: 40px !important;
+  border-radius: 5px !important;
+  border: 1px solid rgba(0, 0, 0, .15) !important;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: none !important;
+  background-image: none !important;   /* نشيل سهم Bootstrap */
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  
+}
+/* =========================
+   Dark mode
+========================= */
+body.theme-dark .activity-navigation select#jump-to-activity.custom-select{
+  background-color: #333333 !important;
+  color: #f4f4f5 !important;
+  border: 1px solid rgba(255,255,255,0.15) !important;
+}
+
+.activity-navigation select#jump-to-activity.custom-select:hover{
+  border-color: rgba(0,0,0,.25) !important;
+}
+
+.activity-navigation select#jump-to-activity.custom-select:focus{
+  border-color: rgba(5,66,57,.6) !important;
+  box-shadow: none !important;
+}
+
+/* سهم مخصص داخل الحقل */
+.activity-navigation .activity-nav-select::after{
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14px;
+
+  width: 10px;
+  height: 10px;
+
+  border-right: 2px solid #666;
+  border-bottom: 2px solid #666;
+
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* RTL */
+html[dir="rtl"] .activity-navigation select#jump-to-activity.custom-select{
+  padding: 0 14px 0 40px !important;   /* مساحة للسهم يسار */
+}
+
+html[dir="rtl"] .activity-navigation .activity-nav-select::after{
+  right: auto;
+  left: 14px;
+}
+.activity-navigation {
+    padding: 10px 0 0 0;
+}
+</style>
+
+<div class="activity-navigation container-fluid d-print-none">
+  <div class="activity-nav-wrap">
+
+    <div class="activity-nav-actions">
+      {{#prevlink}}{{> core_course/action_link_sm_prev }}{{/prevlink}}
+      {{#nextlink}}{{> core_course/action_link_sm_next }}{{/nextlink}}
+    </div>
+
+    <div class="activity-nav-select">
+      {{#activitylist}}{{> core_course/url_select }}{{/activitylist}}
+    </div>
+
+  </div>
+</div>

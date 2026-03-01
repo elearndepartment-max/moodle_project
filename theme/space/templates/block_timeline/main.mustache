@@ -1,0 +1,98 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template block_timeline/main
+
+    This template renders the main content area for the timeline block.
+
+    Example context (json):
+    {}
+}}
+<style>
+/* Top controls layout */
+.timeline-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.timeline-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.timeline-right {
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+/* تحسين بسيط للمساحات على الموبايل */
+@media (max-width: 576px) {
+    .timeline-right {
+        width: 100%;
+        justify-content: flex-start; /* إذا بدك يضل يمين على الموبايل قلّي */
+        margin-left: 0;
+    }
+}
+.search-input-group .search-input {
+    min-width: 120%;
+}
+
+</style>
+<div id="block-timeline-{{uniqid}}" class="block-timeline" data-region="timeline">
+    <div class="w-100 p-0 pb-3">
+<div class="timeline-topbar">
+    <div class="timeline-left">
+        <div class="timeline-item">
+            {{> block_timeline/nav-day-filter }}
+        </div>
+
+        <div class="timeline-item nav-search">
+            {{> block_timeline/nav-search }}
+        </div>
+    </div>
+
+    <div class="timeline-right">
+        {{> block_timeline/nav-view-selector }}
+    </div>
+</div>
+
+    </div>
+    <div class="w-100 p-0">
+        {{> block_timeline/view }}
+    </div>
+</div>
+{{#js}}
+require(
+[
+    'jquery',
+    'block_timeline/main',
+],
+function(
+    $,
+    Main
+) {
+    var root = $('#block-timeline-{{uniqid}}');
+    Main.init(root);
+});
+{{/js}}

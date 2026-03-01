@@ -1,0 +1,40 @@
+
+{{> local_edwiserreports/breadcrumb }}
+<style>
+    .edwiserreports-tabs {
+        margin-right: 0 !important;
+    }
+</style>
+
+<ul class="edwiserreports-tabs mt-4 px-1">
+    {{#navigation}}
+        {{#visible}}
+            {{#link}}
+                <li class="tab-item{{#active}} active{{/active}}">
+                    <a class="tab-link" data-id="{{id}}" href="{{link}}">{{label}}</a>
+                </li>
+            {{/link}}
+            {{^link}}
+                <li class="tab-item dropdown{{#active}} active{{/active}}">
+                    <a class="tab-link dropdown-toggle" data-id="{{id}}" data-bs-toggle="dropdown" href="javascript:void(0)" role="button" aria-expanded="false">{{label}}</a>
+                    
+                    <ul class="dropdown-menu {{class}}">
+                        {{#nodes}}
+                            {{#visible}}
+                                <li><a class="dropdown-item"  data-id="{{id}}" href="{{link}}">{{label}}</a></li>
+                            {{/visible}}
+                        {{/nodes}}
+                    </ul>
+                </li>
+            {{/link}}
+        {{/visible}}
+    {{/navigation}}
+</ul>
+{{#js}}
+require(['jquery', 'local_edwiserreports/common'], function($, common) {
+    $(document).ready(function() {
+        // Handling header tab dropdown.
+        common.headerNavigation();
+    });
+});
+{{/js}}

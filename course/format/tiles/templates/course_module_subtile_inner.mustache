@@ -1,0 +1,326 @@
+<style>
+
+/* ===============================
+   TILE CARD STRUCTURE
+=================================*/
+.format-tiles .course-content li.activity.subtile {
+    background-color: #ECF2F1;
+    border: 2px solid #D2E1DE;
+    max-width: 100% !important;
+}
+.format-tiles li.activity.subtile {
+    min-height: 170px;
+    height: auto;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #ffffff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+/* ===============================
+   TOP ICON AREA
+=================================*/
+.format-tiles li.activity.subtile .tileiconcontainer {
+    width: 100%;
+    height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ECF2F1;
+    margin: 0 !important;
+    border: none !important;
+}
+
+/* Icon style */
+.format-tiles li.activity.subtile .tileiconcontainer .tile-icon .icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 2.78px !important;
+}
+
+/* ===============================
+   BOTTOM CONTENT AREA
+=================================*/
+.format-tiles li.activity.subtile .activityname {
+    padding: 12px 16px 12px 10px;
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: stretch;
+    border-bottom-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    background-color: #fafafa;
+}
+
+/* Title – max 2 lines */
+.format-tiles li.activity.subtile .activityname h5 {
+    margin: 0;
+    font-weight: bold;
+    font-size: 14px;
+    line-height: 1.35;
+    text-align: right;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    color: #000000;
+}
+
+/* Activity Type */
+.format-tiles li.activity.subtile .activity-type {
+    margin-top: 4px;
+    font-size: 12px;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    text-align: right;
+}
+
+/* Completion checkbox */
+.format-tiles .subtile .completioncheckbox {
+    right: 14px;
+    top: 20px;
+}
+
+/* Availability position fix */
+.format-tiles li.subtile .availabilityinfo {
+    position: unset;
+}
+
+/* Optional smooth hover */
+.format-tiles li.activity.subtile:hover {
+    transform: translateY(-2px);
+    transition: 0.2s ease;
+}
+
+.format-tiles .section .activity.subtile .contentafterlink{
+    left: 0px !important;
+    right: unset !important;
+    bottom: unset;
+    top: 10px;
+    justify-content: flex-start;
+    width: fit-content;
+}
+
+.course-section .availabilityinfo {
+    padding: .25rem .25rem;
+}
+
+span.badge.badge-xs.badge-warning {
+    border: 2px solid #E4E4E7 !important;
+    background: #F4F4F5 !important;
+    border-radius: 14px !important;
+    padding: 10px !important;
+    font-size: 12px !important;
+    font-weight: bold !important;
+    color: #000000 !important;
+}
+
+/* Layout inside bottom area */
+.format-tiles li.activity.subtile .activity-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Text side */
+.format-tiles li.activity.subtile .activity-text {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Arrow wrapper */
+.format-tiles li.activity.subtile .activity-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: #2F5C54;
+    background-color: #D2E1DE;
+
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+/* Hover effect */
+.format-tiles li.activity.subtile:hover .activity-arrow {
+    transform: translateX(-4px);
+    background-color: #2F5C54;
+    color: #D2E1DE;
+
+
+}
+
+/* Completion styling */
+.format-tiles:not(.editing) .course-content .completioncheckbox.complete .icon {
+    color: #EEEADF;
+}
+.format-tiles .completioncheckbox .icon {
+    line-height: 26px;
+    font-size: 15px;
+    font-weight: bold;
+    width: 24px;
+}
+.format-tiles .completioncheckbox.complete {
+    background-color: #428177;
+    border-color: #EEEADF;
+}
+
+/* =====================================
+   DARK MODE (works when body has .dark-mode)
+===================================== */
+.theme-dark.format-tiles .course-content li.activity.subtile{
+    background-color: #534B36 !important;
+    border-color: #695F45 !important;
+}
+.theme-dark.format-tiles li.activity.subtile {
+    background: #1E1E1E;
+    border-color: #695F45;
+    box-shadow: none;
+}
+
+/* Top icon area */
+.theme-dark.format-tiles li.activity.subtile .tileiconcontainer {
+    background: #1E3A36;
+}
+
+/* Bottom area */
+.theme-dark.format-tiles li.activity.subtile .activityname {
+    background-color: #222222;
+}
+
+/* Title */
+.theme-dark.format-tiles li.activity.subtile .activityname h5 {
+    color: #C6B791 !important;
+}
+
+/* Activity type */
+.theme-dark.format-tiles li.activity.subtile .activity-type {
+    color: #9CA3AF;
+}
+
+/* Arrow */
+.theme-dark.format-tiles li.activity.subtile .activity-arrow {
+    background-color: #3A3A3A;
+    color: #E5E7EB;
+}
+.theme-dark.format-tiles li.activity.subtile:hover .activity-arrow {
+    background-color: #534B36;
+}
+
+/* Badge */
+.theme-dark span.badge.badge-xs.badge-warning {
+background: #18181B !important;
+    border-color: #3F3F46 !important;
+    color: #D4D4D8 !important;
+}
+
+/* Completion */
+body.theme-dark .format-tiles .completioncheckbox.complete {
+    background-color: #534B36;
+    border-color: #695F45;
+}
+body.theme-dark .format-tiles:not(.editing) .course-content .completioncheckbox.complete .icon {
+    color: #FFFFFF;
+}
+
+</style>
+
+
+{{^issubsection}}
+    <div class="photo-overlay tiles-base-transparent05-bg"
+        {{#photourl}} style="background-image: url({{photourl}});" {{/photourl}}>
+    </div>
+
+    {{^photourl}}
+        {{^is_label}}
+            <div class="tileiconcontainer activityiconcontainer {{{purpose}}} courseicon"
+                 id="subtileicon_single_{{cmid}}">
+                {{>format_tiles/tileicon}}
+            </div>
+        {{/is_label}}
+    {{/photourl}}
+{{/issubsection}}
+
+
+{{#is_label}}
+    {{#clickable}}
+        {{#issubsection}}
+            <div class="subtiles-subsection-content">
+                {{{content}}}
+            </div>
+        {{/issubsection}}
+
+        {{^issubsection}}
+            <div class="label_content {{extraclasses}}"
+                 id="label_content_{{cmid}}">
+                {{{content}}}
+            </div>
+            {{#availabilitymessage}}
+                {{{availabilitymessage}}}
+            {{/availabilitymessage}}
+        {{/issubsection}}
+    {{/clickable}}
+
+    {{^clickable}}
+        {{#issubsection}}
+            <h{{headinglevel}}
+                class="h4 sectionname course-content-item d-flex align-self-stretch align-items-center mb-0 dimmed"
+                id="sectionid-{{secid}}-title"
+                data-for="section_title"
+                data-id="{{secid}}"
+                data-number="{{singlesectionnum}}">
+                {{{activityname}}}
+                <i class="icon fa fa-lock fa-fw ms-1" aria-hidden="true"></i>
+            </h{{headinglevel}}>
+            {{#availabilitymessage}}
+                {{{availabilitymessage}}}
+            {{/availabilitymessage}}
+        {{/issubsection}}
+    {{/clickable}}
+{{/is_label}}
+
+
+{{^is_label}}
+    {{^editing}}
+
+        <div class="activityname">
+
+            {{#completionInUseForCm}}
+                {{#completionenabled}}
+                    <div class="completion-spacer float-end"></div>
+                {{/completionenabled}}
+            {{/completionInUseForCm}}
+
+            <div class="activity-content">
+                <div class="activity-text">
+                    <h5>{{{activityname}}}</h5>
+                    <div class="activity-type">
+                        {{modname}}
+                    </div>
+                </div>
+
+                <div class="activity-arrow">
+                    <i class="fa fa-arrow-left"></i>
+                </div>
+            </div>
+
+        </div>
+
+    {{/editing}}
+
+    {{#editing}}
+        <div class="editable-title">
+            {{#modtitle_inplaceeditable}}
+                {{>format_tiles/inplace_editable}}
+            {{/modtitle_inplaceeditable}}
+            {{^modtitle_inplaceeditable}}
+                {{{activityname}}}
+            {{/modtitle_inplaceeditable}}
+        </div>
+    {{/editing}}
+
+{{/is_label}}

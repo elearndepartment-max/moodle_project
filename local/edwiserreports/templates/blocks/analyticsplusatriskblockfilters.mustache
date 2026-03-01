@@ -1,0 +1,36 @@
+<div class="row">
+    <div class="filter-selector col-12 col-md-6 mb-1">
+        <label>{{#str}} course, local_edwiserreports {{/str}}</label>
+        {{> local_edwiserreports/filters/courses_filter }}
+    </div>
+    <div class="filter-selector col-12 col-md-6 mb-1">
+        <label>{{#str}} riskband, local_edwiserreports {{/str}}</label>
+        <select class="riskband-select form-control singleselect">
+            <option value="all">{{#str}} all, local_edwiserreports {{/str}}</option>
+            <option value="high">{{#str}} riskbandhigh, local_edwiserreports {{/str}}</option>
+            <option value="medium">{{#str}} riskbandmedium, local_edwiserreports {{/str}}</option>
+            <option value="low">{{#str}} riskbandlow, local_edwiserreports {{/str}}</option>
+        </select>
+    </div>
+    <div class="filter-selector col-12 col-md-6 mb-1">
+        <label>{{#str}} timewindow, local_edwiserreports {{/str}}</label>
+        <select class="timewindow-select form-control singleselect">
+            <option value="7">7</option>
+            <option value="14">14</option>
+            <option value="30">30</option>
+            <option value="60">60</option>
+        </select>
+    </div>
+    <div class="filter-selector col-12 col-md-6 mb-1">
+        <label>{{#str}} inactivedaysmin, local_edwiserreports {{/str}}</label>
+        <div class="d-flex">
+            <select class="inactivedays-select form-control singleselect">
+                <option value="7">7</option>
+                <option value="14">14</option>
+                <option value="21">21</option>
+                <option value="custom">{{#str}} custom, local_edwiserreports {{/str}}</option>
+            </select>
+            <input type="number" class="form-control ml-2 inactivedays-custom" min="1" step="1" placeholder="0" disabled>
+        </div>
+    </div>
+</div>

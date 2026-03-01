@@ -1,0 +1,243 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    All Courses Summary report page.
+
+    @package   local_edwiserreports/reports
+    @author    krunal kamble
+    @copyright (c) 2022 WisdmLabs (https://wisdmlabs.com/)
+    @license   http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
+
+}}
+{{!
+    @template local_edwiserreports/summary/summary-card
+
+    Context variables required for this template:
+
+    Example context (json):
+    {
+        summarycard = [
+            'body'   => [
+                'title'   => 'test',
+                'data' => 'allcoursessummary'
+            ],
+            'footer' => [
+                'title'   => 'test',
+                'data' => 'allcoursessummary'
+            ]
+        ]
+    }
+}}
+<style>
+/* ===== Summary Card – New Layout (Match Screenshot) ===== */
+.local-edwiserreports .summary-card{
+  border: 1px solid #F98012;
+  border-radius: 8px;
+  background-color: #111111;
+}
+
+.local-edwiserreports .summary-card-wrapper{
+  padding: 22px;
+}
+
+/* Top layout */
+.local-edwiserreports .summary-top{
+  margin: 0;
+}
+
+/* Right side (Title) */
+.local-edwiserreports .summary-right{
+  text-align: right;
+}
+.local-edwiserreports .summary-title{
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+body:not(.theme-dark) .local-edwiserreports .summary-title{
+  color: #111;
+}
+body.theme-dark .local-edwiserreports .summary-title{
+  color: #fff;
+}
+.summary-subtitle-text {
+  color: #000000;
+  font-weight: 700;
+}
+body.theme-dark  .summary-subtitle-text {
+  color: #fafafa;
+}
+.local-edwiserreports .summary-subtitle{
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 2px;
+}
+
+.local-edwiserreports .summary-subtitle-value{
+  font-size: 13px;
+  color: #666;
+}
+
+/* Left stats (Top row – 4 items) */
+.local-edwiserreports .summary-stats-top{
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+/* Each stat */
+.local-edwiserreports .stat-item{
+  text-align: right;
+  border-right: 2px solid #E4E4E7;
+  padding-right: 10px;
+}
+.local-edwiserreports .stat-value , .stat-value label{
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+body:not(.theme-dark) .local-edwiserreports .stat-value , body:not(.theme-dark) .stat-value label{
+  color: #000000;
+}
+body.theme-dark .local-edwiserreports .stat-value , body.theme-dark  .stat-value label{
+  color: #fafafa;
+}
+.local-edwiserreports .stat-label{
+  font-size: 12.5px;
+  color: #666;
+  margin-top: 4px;
+}
+
+/* Divider */
+.local-edwiserreports .summary-divider {
+  height: 1px;
+  background: #E9E9E9;
+  margin: 30px 0;
+}
+
+/* Bottom stats with icons (3 items) */
+.local-edwiserreports .summary-stats-bottom{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+  align-items: center;
+  justify-items: center;
+}
+
+
+.local-edwiserreports .stat-icon-item{
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  text-align: right;
+}
+
+.local-edwiserreports .stat-icon{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Make pix icons look like big icons */
+.local-edwiserreports .stat-icon .icon,
+.local-edwiserreports .stat-icon img.icon{
+  width: 34px !important;
+  height: 34px !important;
+  margin: 0 !important;
+}
+
+/* Responsive */
+@media (max-width: 991px){
+  .local-edwiserreports .summary-stats-top{
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .local-edwiserreports .summary-stats-bottom{
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+/* RTL safety */
+html[dir="rtl"] .local-edwiserreports .stat-icon-item{
+  flex-direction: row;
+}
+.custom-summary-stats {
+    border: 2px solid #EDEBE0;
+    border-radius: 5px;
+    padding: 20px;
+    margin: 10px 0;
+}
+</style>
+
+{{#summarycard}}
+<div class="summary-card mt-2 mb-4">
+  <div class="summary-card-wrapper">
+
+    {{#header}}
+    <!-- Top area: right title + left stats -->
+    <div class="summary-top row align-items-start">
+
+      <!-- Right: course name + category -->
+      <div class="col-12 col-lg-4 summary-right">
+        {{#course}}
+        <div class="summary-title">{{{coursename}}}</div>
+
+        <div class="summary-subtitle-text">
+            <span class="summary-subtitle-label">{{#str}} category, local_edwiserreports {{/str}} :</span>
+            <span class="summary-subtitle-value">{{{category}}}</span>
+        </div>
+        {{/course}}
+
+        {{#learner}}
+          <div class="summary-title">{{learnername}} {{{isactive}}}</div>
+          <div class="summary-subtitle">{{#str}} lastaccess, local_edwiserreports {{/str}}</div>
+          <div class="summary-subtitle-value">{{{lastaccess}}}</div>
+        {{/learner}}
+      </div>
+
+      <!-- Left: 4 stats (body) -->
+      <div class="col-12 col-lg-8 summary-left custom-summary-stats">
+        <div class="summary-stats-top">
+          {{#body}}
+            <div class="stat-item">
+              <div class="stat-value">{{{data}}}</div>
+              <div class="stat-label">{{title}}</div>
+            </div>
+          {{/body}}
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Divider -->
+    <div class="summary-divider"></div>
+
+    <!-- Bottom: 3 stats with icons (footer) -->
+    <div class="summary-stats-bottom">
+      {{#footer}}
+        <div class="stat-icon-item">
+          <div class="stat-icon">{{{icon}}}</div>
+          <div class="stat-icon-text">
+            <div class="stat-value">{{{data}}}</div>
+            <div class="stat-label">{{title}}</div>
+          </div>
+        </div>
+      {{/footer}}
+    </div>
+    {{/header}}
+
+  </div>
+</div>
+{{/summarycard}}

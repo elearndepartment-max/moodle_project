@@ -1,0 +1,327 @@
+/* =========================
+   QUIZ ANSWERS — CLEAN CARD UI
+   ========================= */
+
+/* (اختياري) هدوء عام داخل الفورم */
+#responseform {
+  background: #FAFAFA !important;
+  border: 1px solid #E5E7EB;
+}
+
+/* صندوق معلومات السؤال مثل الصورة */
+#responseform .que .info{
+    background: #D3C8AB !important;
+    border-radius: 6px;
+    padding: 12px 16px;
+    align-items: center;
+}
+#responseform .que .qtext {
+        margin-bottom: 0;
+}
+#responseform h4.h3.w-100.mb-2 {
+    width: fit-content !important;
+    padding: 0 10px;
+    margin: 0 !important;
+}
+#responseform .que .grade {
+    background-color: #9D8E67;
+    color: #fafafa;
+    border-radius: 4px !important;
+}
+#responseform .que .validationerror {
+    color: #9B1C1C;
+    background-color: #FDE8E8 !important;
+    padding: 16px 26px 16px 16px;
+    border-radius: 8px;
+    border: 1px solid #9B1C1C1A;
+}
+/* ====== خيارات الإجابة كـ Cards ====== */
+/* =========================
+   QUIZ CLEAN CARD DESIGN
+   ========================= */
+
+/* إزالة أي خلفيات قديمة */
+#responseform .que.multichoice .answer div {
+    background: transparent !important;
+    line-height: 0;
+}
+
+/* كل خيار (الكرت) */
+#responseform .que.multichoice .answer > div.r0,
+#responseform .que.multichoice .answer > div.r1 , 
+.que.multichoicewiris .answer div.r0,
+.que.multichoicewiris .answer div.r1{
+    position: relative;
+    margin: 6px 0;
+    padding: 0;
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    transition: all 0.18s ease;
+    overflow: hidden;
+}
+
+/* Hover */
+#responseform .que.multichoice .answer > div.r0:hover,
+#responseform .que.multichoice .answer > div.r1:hover ,
+#responseform .que.multichoicewiris .answer div.r0:hover,
+#responseform .que.multichoicewiris .answer div.r1:hover {
+    background: #F7F5EF;
+    border-color: #D7D2C4;
+    cursor: pointer;
+}
+
+/* تنسيق المحتوى الداخلي */
+#responseform .que.multichoice .answer input[type="radio"] + div {
+    padding: 18px 60px 18px 20px;  /* يمين للراديو */
+    min-height: 64px;             /* ارتفاع ثابت واضح */
+    display: flex;
+    align-items: center;
+    direction: rtl;
+    text-align: right;
+}
+/* تنسيق المحتوى الداخلي */
+#responseform .que.multichoicewiris .answer input[type="radio"] + div {
+    padding: 16px 60px 0px 20px;
+    display: flex;
+    direction: rtl;
+    text-align: right;
+}
+
+/* مكان الراديو */
+#responseform .que.multichoice .answer input[type="radio"] ,
+#responseform .que.multichoicewiris .answer input[type="radio"] {
+    position: absolute;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    accent-color: #9D8E67;
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 50%;
+    border: 2px solid #0F3D33;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* إزالة تنسيقات زائدة داخل blockquote */
+#responseform .que.multichoice .answer blockquote ,
+#responseform .que.multichoicewiris .answer blockquote {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* تنسيق النص */
+#responseform .que.multichoice .answer p  {
+    margin: 0;
+    line-height: 1.6;
+    font-size: 15px;
+}
+/* تنسيق النص */
+#responseform .que.multichoicewiris .answer p {
+    margin: 0;
+    font-size: 15px;
+}
+/* الحالة المحددة */
+#responseform .que.multichoice .answer > div:has(input[type="radio"]:checked) ,
+#responseform .que.multichoicewiris .answer > div:has(input[type="radio"]:checked) {
+    background: #E9E3D4 !important;
+}
+
+/* الدائرة الداخلية */
+#responseform .que.multichoice .answer input[type="radio"]:checked::after ,
+#responseform .que.multichoicewiris .answer input[type="radio"]:checked::after {
+    content: "";
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+/* عند المرور */
+#responseform .que.multichoice .answer input[type="radio"]:hover ,
+#responseform .que.multichoicewiris .answer input[type="radio"]:hover {
+    border-color: #9D8E67;
+}
+
+/* الحالة المحددة */
+#responseform .que.multichoice .answer input[type="radio"]:checked ,
+#responseform .que.multichoicewiris .answer input[type="radio"]:checked {
+    border: 2px solid #9D8E67;
+    background: #E9E3D4;
+    box-shadow: 0 0 0 6px rgba(157,142,103,0.25);
+}
+/* نهاية السؤال*/
+
+
+/* سؤال جديد */
+
+#responseform .que.ordering .sortablelist.active {
+    border: 0px dotted #333;
+    border-radius: 0px;
+}
+#responseform .que.ordering .sortablelist.vertical li {
+    border: 1px solid #E5E7EB;
+    border-radius: 6px;
+}
+#responseform .que.ordering .sortablelist {
+    float :none;
+    margin: 0;
+    padding: 0;
+}
+#responseform .que.ordering .sortableitem .btn.btn-icon {
+    border: 1px solid #E5E7EB;
+    background-color: #F9FAFB;
+    border-radius: 4px;
+}
+#responseform i.icon.fa.fa-chevron-down , #responseform i.icon.fa.fa-chevron-up {
+        color: #6B7280;
+}
+/* نهاية السؤال*/
+
+
+#responseform .que.gapselect .qtext br{
+  display:block;
+  margin-bottom: 16px; /* المسافة بين الصفوف */
+}
+
+/* span اللي يلف الـ select داخل النص */
+#responseform .que.gapselect .qtext .control.group1{
+  display:inline-block;
+  vertical-align: middle;
+}
+
+/* شكل القائمة نفسها */
+#responseform .que.gapselect select.form-select{
+  padding: 10px 30px;
+  border: 1px solid #E5E7EB;
+  border-radius: 6px;
+  background-color: #fff;
+  direction: rtl;
+  text-align: right;
+  box-shadow: none;
+    height: 42px;
+    margin: 8px 8px;   /* مسافة بين النص والقائمة */
+    vertical-align: middle;
+}
+
+/* Hover */
+#responseform .que.gapselect select.form-select:hover{
+  border-color: #D7D2C4;
+}
+
+/* Focus (الحد الذهبي مثل الصورة) */
+#responseform .que.gapselect select.form-select:focus{
+  border-color: #B9A779;
+  background-color: #F8F6F2;
+  box-shadow: none;
+  outline: none;
+}
+
+/* (اختياري) تقليل المسافة الجانبية بين النص والـ select داخل السطر */
+#responseform .que.gapselect .qtext .control{
+    margin: 0 0 0 12px;
+}
+
+
+/* نخلي كل <br> يمثل سطر مستقل */
+#responseform .que.gapselect .qtext br {
+    display: block;
+    margin-bottom: 18px; /* المسافة بين الصفوف */
+}
+
+/* نخلي عناصر السطر inline ومنظمة */
+#responseform .que.gapselect .qtext {
+    line-height: 1.9;
+}
+
+
+/*سؤال جديد */
+.path-mod-quiz input[size] {
+    border-radius: 4px;
+    background: #fff;
+    border: 1px solid #E4E4E7;
+    box-shadow: none !important;
+    width: 50%;
+}
+
+#responseform span.subquestion {
+    margin: 0 10px;
+
+ }
+
+ /* سؤال صح وخطأ */
+#responseform .que.truefalse .answer div.r0,
+#responseform .que.truefalse .answer div.r0,
+#responseform .que.truefalsewiris .answer div.r0 ,
+#responseform .que.truefalsewiris .answer div.r1 {
+    border: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    transition: all 0.18s ease;
+    overflow: hidden;
+    margin: 5px 0 !important;;
+    padding : 10px 0 !important;
+}
+/* Hover */
+#responseform .que.truefalse .answer > div.r0:hover,
+#responseform .que.truefalse .answer > div.r1:hover,
+#responseform .que.truefalsewiris .answer > div.r0:hover,
+#responseform .que.truefalsewiris .answer > div.r1:hover {
+    background: #F7F5EF;
+    border-color: #D7D2C4;
+    cursor: pointer;
+}
+#responseform .que.truefalse .answer input[type="radio"] ,
+#responseform .que.truefalsewiris .answer input[type="radio"]  {
+    accent-color: #9D8E67;
+    border: 2px solid #0F3D33;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+/* الحالة المحددة */
+#responseform .que.truefalse .answer > div:has(input[type="radio"]:checked) ,
+#responseform .que.truefalsewiris .answer > div:has(input[type="radio"]:checked) {
+    background: #E9E3D4 !important;
+}
+
+#responseform .editor_atto {
+    border: 1px solid #CBD5E1;
+    border-radius: 5px;
+}
+/* سؤال HTML */
+#responseform div.editor_atto_toolbar {
+    background-color: #F8FAFC;
+    padding: 0 10px 10px 10px;
+}
+#responseform div.editor_atto_toolbar div.atto_group,
+#responseform div.editor_atto_toolbar button {
+    border-radius: 2px;
+}
+#responseform div.editor_atto_toolbar button:hover {
+    border: 1px solid #CBD5E1;
+    outline : 2px solid #CBD5E1;
+}
+
+#mod_quiz_navblock .qnbutton ,
+#mod_quiz_navblock .qnbutton .thispageholder ,
+#mod_quiz_navblock .qnbutton.thispage .thispageholder{
+        border-radius: 10px !important;
+}
+#mod_quiz_navblock .qnbutton.thispage .thispageholder {
+    background-color: #026a5f80;
+}
+
+
+#responseform .wrsUI_app .wrsUI_inputComponent.wrsUI_textComponent.wrsUI_textComponentOutlined {
+        margin: 5px 0;
+}

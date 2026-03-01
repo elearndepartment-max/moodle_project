@@ -1,0 +1,30 @@
+<style>
+/* ===== Light mode ===== */
+body:not(.theme-dark) .form-control.empty {
+    background-color: #fff !important;
+    border: 1px solid #E4E4E7 !important;
+    color: #161616;
+}
+
+/* ===== Dark mode ===== */
+body.theme-dark .form-control.empty {
+    border: 1px solid #333333 !important;
+    color: #fafafa !important;
+    background-color: #242424 !important;
+}
+
+/* ===== Placeholder ===== */
+body:not(.theme-dark) .form-control.empty::placeholder {
+    color: #3F3F46 !important;
+}
+
+body.theme-dark .form-control.empty::placeholder {
+    color: #CFCFCF !important;
+}
+</style>
+<div class="table-search-input">
+    <input class="form-control empty" type="text" placeholder="{{{placeholder}}}"/>
+    <button class="search-button btn" type="button">
+        {{{searchicon}}}
+    </button>
+</div>

@@ -1,0 +1,251 @@
+<style>
+/* ===============================
+   PROGRESS CARD (Executive, non-traditional)
+=================================*/
+
+/* Palette via CSS vars */
+:root{
+  --pro-bg: #ffffff;
+  --pro-border: rgba(15, 23, 42, 0.08);
+  --pro-text: #0f172a;
+  --pro-muted: rgba(15, 23, 42, 0.62);
+
+  /* Accent (warm gold, but modern) */
+  --pro-accent: #8b7a49;
+  --pro-accent-2: #c7b27a;
+
+  /* Progress */
+  --pro-track: rgba(15, 23, 42, 0.10);
+  --pro-fill-1: #2E7D6F;
+  --pro-fill-2: #3c9a89;
+
+  /* Surfaces */
+  --pro-surface: rgba(255, 255, 255, 0.65);
+  --pro-surface-2: rgba(15, 23, 42, 0.04);
+}
+
+/* Dark mode (your theme uses body.theme-dark) */
+body.theme-dark{
+  --pro-bg: #0b0f14;
+  --pro-border: rgba(255, 255, 255, 0.10);
+  --pro-text: rgba(255, 255, 255, 0.92);
+  --pro-muted: rgba(255, 255, 255, 0.62);
+
+  --pro-accent: #c7b27a;
+  --pro-accent-2: #8b7a49;
+
+  --pro-track: rgba(255, 255, 255, 0.12);
+  --pro-fill-1: #2E7D6F;
+  --pro-fill-2: #49b3a1;
+
+  --pro-surface: rgba(255, 255, 255, 0.06);
+  --pro-surface-2: rgba(255, 255, 255, 0.04);
+}
+
+.course-progress-box{ width: 100%; }
+
+.progress-card.pro{
+  background: linear-gradient(180deg, var(--pro-bg) 0%, color-mix(in srgb, var(--pro-bg) 92%, var(--pro-accent-2) 8%) 100%);
+  border-radius: 8px;
+  padding: 18px 18px 16px;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+}
+/* Border (Light) */
+.progress-card.pro{
+  border: 2px solid #695f4554;
+}
+
+/* Border (Dark) */
+body.theme-dark .progress-card.pro{
+  border: 2px solid #695F45;
+}
+
+
+/* subtle “glass stripe” */
+.progress-card.pro::before{
+  content:"";
+  position:absolute;
+  inset:-40% -40% auto auto;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle at 30% 30%, color-mix(in srgb, var(--pro-accent-2) 28%, transparent) 0%, transparent 60%);
+  transform: rotate(12deg);
+  pointer-events:none;
+}
+
+/* Header */
+.progress-card-header{
+  display:flex;
+  justify-content: space-between;
+  align-items:flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+  position: relative;
+}
+
+.progress-title-wrap{
+  display:flex;
+  gap: 10px;
+  align-items:flex-start;
+}
+
+.progress-mark{
+  width: 10px;
+  height: 34px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--pro-accent) 0%, var(--pro-accent-2) 100%);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  margin-top: 2px;
+}
+
+.progress-title-stack{
+  display:flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.progress-title{
+  color: var(--pro-text);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: .2px;
+}
+
+.progress-sub{
+  color: var(--pro-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.progress-right{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+}
+
+.progress-percent{
+  color: var(--pro-text);
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: .2px;
+}
+
+/* Progress bar */
+.progress-bar-wrapper{
+  height: 10px;
+  background: var(--pro-track);
+  border-radius: 999px;
+  overflow:hidden;
+  border: 1px solid var(--pro-border);
+}
+
+.progress-bar-fill{
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--pro-fill-1) 0%, var(--pro-fill-2) 100%);
+  box-shadow: 0 10px 20px rgba(46,125,111,0.25);
+  transition: width 0.45s ease;
+}
+
+/* Stats */
+.progress-stats{
+  display:grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.stat{
+  background: var(--pro-surface);
+  border: 1px solid var(--pro-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  backdrop-filter: blur(6px);
+}
+
+.stat-top{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-direction: row-reverse;
+}
+
+
+.stat-ic{
+  color: color-mix(in srgb, var(--pro-text) 58%, var(--pro-fill-2));
+  opacity: .9;
+  font-size: 22px;
+}
+
+.stat-ic.done{
+  color: var(--pro-fill-1);
+}
+
+.stat-label{
+  color: var(--pro-muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+
+.stat-number{
+  color: var(--pro-text);
+  font-weight: 900;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+/* Hover: premium micro-interaction */
+.progress-card.pro:hover{
+  transform: translateY(-2px);
+  transition: 0.18s
+}
+
+
+</style>
+<div class="course-progress-box">
+  <div class="progress-card pro">
+
+    <div class="progress-card-header">
+      <div class="progress-title-wrap">
+        <span class="progress-mark" aria-hidden="true"></span>
+        <div class="progress-title-stack">
+          <span class="progress-title">{{#str}}courseprogress, theme_space{{/str}}</span>
+          <span class="progress-sub">{{#str}}totalsections, theme_space{{/str}}: {{sections_total}}</span>
+        </div>
+      </div>
+
+      <div class="progress-right">
+        <span class="progress-percent">{{percent}}%</span>
+      </div>
+    </div>
+
+    <div class="progress-bar-wrapper" aria-hidden="true">
+      <div class="progress-bar-fill" style="width: {{percent}}%;"></div>
+    </div>
+
+    <div class="progress-stats">
+      <div class="stat">
+        <div class="stat-top">
+          <i class="fa fa-clock stat-ic"></i>
+          <span class="stat-label">{{#str}}inprogress, theme_space{{/str}}</span>
+        </div>
+        <span class="stat-number">{{sections_inprogress}}</span>
+      </div>
+
+      <div class="stat">
+        <div class="stat-top">
+          <i class="fa fa-check-circle stat-ic done"></i>
+          <span class="stat-label">{{#str}}completed, theme_space{{/str}}</span>
+        </div>
+        <span class="stat-number">{{sections_completed}}</span>
+      </div>
+    </div>
+
+  </div>
+</div>

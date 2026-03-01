@@ -1,0 +1,372 @@
+{{!
+    @template format_tiles/multi_section_tile
+    Modern Card Layout with CSS Auto-Counter - Fixed Styling
+}}
+<style>
+/* =========================
+   Counters
+========================= */
+.format-tiles .course-content ul.tiles { counter-reset: tile-counter; }
+.format-tiles .course-content ul.tiles .tile { counter-increment: tile-counter; }
+
+/* =========================
+   Base Card (Shared)
+========================= */
+.format-tiles .course-content ul.tiles .tile{
+  height: auto;
+  min-height: 240px;
+
+  border-radius: 14px;
+  padding: 0;
+  margin: 0 !important;
+  overflow: hidden;
+
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+}
+
+/* Hover */
+.format-tiles .course-content ul.tiles .tile:hover{
+  transform: translateY(-4px);
+  box-shadow: 0 10px 26px rgba(0,0,0,0.07);
+}
+/* Base */
+.format-tiles .course-content ul.tiles .tile a.tile-link.card-layout{
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+  padding: 0 !important;
+  border-radius: 8px;
+}
+
+.format-tiles .course-content ul.tiles .tile{
+  border-radius: 8px;
+  overflow: hidden; /* مهم حتى يقص الزوايا صح */
+}
+body:not(.theme-dark) 
+.format-tiles .course-content ul.tiles .tile .tile-content-wrapper{
+  border-left: 1px solid #EEEADF;
+  border-right: 1px solid #EEEADF;
+  border-bottom: 1px solid #EEEADF;
+}
+body.theme-dark 
+.format-tiles .course-content ul.tiles .tile .tile-content-wrapper{
+  border-left: 1px solid #534B36;
+  border-right: 1px solid #534B36;
+  border-bottom: 1px solid #534B36;
+}
+
+/* =========================
+   Header / Number / Badge
+========================= */
+.tile-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+
+  padding: 12px 18px !important;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Number */
+.number-circle{
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+
+  display: grid;
+  place-items: center;
+
+  font-weight: 800;
+  font-size: 1.15rem;
+}
+.number-circle::after{ content: counter(tile-counter); }
+
+/* Badge */
+.status-indicator .badge{
+  padding: 7px 12px;
+  font-size: 0.85rem;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+.badge-outline-success{
+  color: #1f6b5c;
+  border-color: rgba(31,107,92,.35) !important;
+  background: rgba(31, 107, 92, 0.08);
+}
+.badge-outline-secondary{
+  color: #27272A;
+  border-color: rgba(107,114,128,.35) !important;
+  background: rgba(255,255,255,0.35);
+}
+
+/* =========================
+   Content
+========================= */
+.tile-content-wrapper{
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+  max-width: 100%;
+  gap: 2px;
+  padding: 4px 20px 16px 20px !important;
+  justify-content: space-between;
+  border-bottom-right-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+/* Body layout */
+.tile-body{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tile-text{ flex: 1; }
+
+/* Title */
+.tile-title{
+  font-size: 1.08rem;
+  font-weight: 800;
+  margin: 0 0 8px 0;
+  line-height: 1.35;
+}
+
+/* Description */
+.tile-desc{
+  font-size: 0.92rem;
+  line-height: 1.8;
+  margin: 0;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+
+  min-height: 4.1em;
+  padding: 10px 0 0 10px;
+}
+
+/* Arrow */
+.tile-arrow{
+  font-size: 18px;
+  margin-top: 4px;
+  transition: transform .2s ease, opacity .2s ease;
+  opacity: .85;
+}
+
+.format-tiles .course-content ul.tiles .tile:hover .tile-arrow{
+  transform: translateX(-2px);
+  opacity: 1;
+}
+
+/* Progress */
+.rui-progress-bar, .progress-bar{
+  background: linear-gradient(90deg, #428177 0%, #D5C9A6 100%);
+}
+.tile-footer{ padding: 0 4px; }
+
+/* Clean up old overrides */
+.tile-bg{ display:none !important; }
+.tile.modern-tile{ box-shadow:none !important; } /* اختياري */
+.format-tiles .course-content ul.tiles .tile.tilestyle-1,
+.format-tiles .course-content ul.tiles .tile.tilestyle-2{
+  border-radius: 8px;
+}
+.format-tiles ul.tiles .tile .tile-text{ height: 100%; }
+
+/* =========================
+   LIGHT MODE (not theme-dark)
+========================= */
+
+body:not(.theme-dark) .format-tiles .course-content ul.tiles .tile{
+  background: #ffffff;
+  border: 1px solid #e7e7e7;
+}
+
+body:not(.theme-dark) .format-tiles .course-content ul.tiles .tile:hover{
+  border-color: #d8cfb8;
+}
+
+body:not(.theme-dark) .tile-header{
+  background: #EEEADF;
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+
+body:not(.theme-dark) .number-circle{
+  background-color: #B9A779;
+  color: #ffffff;
+  box-shadow: 0 6px 14px rgba(185,167,121,0.25);
+}
+
+body:not(.theme-dark) .tile-content-wrapper{
+  background: #fafafa;
+}
+
+body:not(.theme-dark) .tile-title{
+  color: #1f2937;
+}
+
+body:not(.theme-dark) .tile-desc{
+  color: #4b5563;
+}
+
+body:not(.theme-dark) .tile-arrow{
+  color: #428177;
+}
+.format-tiles ul.tiles .tile h3 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+body:not(.theme-dark) .format-tiles ul.tiles .tile h3{
+  color: #534B36;
+}
+body:not(.theme-dark) .status-indicator .badge{
+  border-color: #D4D4D8 !important;
+  background: #FFFFFF;
+  color : #27272A;
+}
+/* =========================
+   DARK MODE (theme-dark)
+========================= */
+body.theme-dark .format-tiles .course-content ul.tiles .tile{
+  background: #141414;
+  border: 1px solid rgba(255,255,255,0.10);
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+}
+
+body.theme-dark .format-tiles .course-content ul.tiles .tile:hover{
+  border-color: rgba(213,201,166,0.55);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.55);
+}
+
+body.theme-dark .tile-header{
+  background: #534B36;
+  border-bottom-color: rgba(255,255,255,0.10);
+}
+
+body.theme-dark .number-circle{
+  background-color: rgba(185,167,121,0.22);
+  color: #f3f4f6;
+  box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+}
+
+body.theme-dark .status-indicator .badge{
+  border-color: rgba(255,255,255,0.14) !important;
+}
+
+body.theme-dark .badge-outline-success{
+  color: #8fe1d2;
+  background: rgba(31,107,92,0.18);
+  border-color: rgba(143,225,210,0.25) !important;
+}
+
+body.theme-dark .badge-outline-secondary{
+background: #18181B;
+border: 1px solid #3F3F46;
+color: #E4E4E7;
+
+}
+
+body.theme-dark .tile-content-wrapper{
+  background: #111111;
+}
+
+body.theme-dark .tile-title{
+  color: rgba(243,244,246,0.92);
+}
+
+body.theme-dark .tile-desc{
+  color: rgba(243,244,246,0.72);
+}
+
+body.theme-dark .tile-arrow{
+  color: rgba(213,201,166,0.90);
+}
+
+/* Progress in dark: نفس الجريدينت لكن أوضح */
+body.theme-dark .rui-progress-bar,
+body.theme-dark .progress-bar{
+  background: linear-gradient(90deg, #5aa89b 0%, #d5c9a6 100%);
+}
+
+</style>
+
+
+<li class="tile modern-tile {{#hidden}} tile-hidden{{/hidden}}{{#restrictionlock}} tile-restricted{{/restrictionlock}}{{#isactive}} current{{/isactive}}{{#userclickable}} tile-clickable{{/userclickable}}{{#progress.isComplete}} is-complete{{/progress.isComplete}} {{extraclasses}}"
+    id="tile-{{tileid}}" data-section="{{tileid}}" data-true-sectionid="{{secid}}">
+
+    <a class="tile-link card-layout" {{#userclickable}} href="{{{config.wwwroot}}}/course/section.php?id={{secid}}"{{/userclickable}}
+       data-section="{{tileid}}" id="sectionlink-{{tileid}}" aria-label="{{tilearialabel}}">
+            {{! --- HEADER: Contains Badge & Number --- }}
+            <div class="tile-header">
+                <div class="tile-number-wrapper">
+                    <div class="number-circle"></div>
+                </div>
+                {{! 1. حالة التقدم (Badge) }}
+                <div class="status-indicator">
+                    {{#progress.isComplete}}
+                        <span class="badge badge-outline-success">
+                            {{#str}}completed, core_completion{{/str}}
+                        </span>
+                    {{/progress.isComplete}}
+                    {{^progress.isComplete}}
+                        <span class="badge badge-outline-secondary">
+                             {{#str}}inprogress, core_completion{{/str}}
+                        </span>
+                    {{/progress.isComplete}}
+                </div>
+
+                {{! 2. العداد الرقمي }}
+
+            </div>
+        <div class="tile-content-wrapper">
+            
+
+
+            {{! --- BODY: Title & Description --- }}
+<div class="tile-body">
+
+  <div class="tile-text">
+    <h3 class="tile-title">{{{title}}}</h3>
+
+    <div class="tile-desc">
+      {{#hassummary}}
+        {{{summary}}}
+      {{/hassummary}}
+
+      {{^summary}}
+        <span>لا يوجد وصف مضاف لهذا المحتوى.</span>
+      {{/summary}}
+    </div>
+  </div>
+
+  <i class="fa fa-arrow-left tile-arrow" aria-hidden="true"></i>
+
+</div>
+
+
+
+            {{! --- FOOTER: Progress Bar --- }}
+            <div class="tile-footer">
+                 {{#progress}}
+                    {{^hidden}}
+                        {{> format_tiles/progress}}
+                    {{/hidden}}
+                {{/progress}}
+            </div>
+
+        </div>
+    </a>
+
+    {{#jsnavadminallowed}}{{#userenabledjsnav}}
+        <span class="tile-loading-icon" id="loading-icon-{{tileid}}" style="display: none;"></span>
+    {{/userenabledjsnav}}{{/jsnavadminallowed}}
+</li>
